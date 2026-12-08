@@ -233,6 +233,12 @@ export default function GraphCoursePlayer({ modules, playlistId }) {
   function select(i) {
     setActive(i);
     if (typeof window !== 'undefined') {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'play_lesson', {
+          course: 'Graph DB Academy',
+          lesson: `${modules[i].num} · ${modules[i].title}`,
+        });
+      }
       window.history.replaceState(null, '', `#m=${i}`);
       document.getElementById('player-top')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
