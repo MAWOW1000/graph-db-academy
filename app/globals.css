@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --c1:#38bdf8; --c2:#818cf8;
+}
+html{color-scheme:dark; scroll-behavior:smooth; -webkit-tap-highlight-color:transparent}
+body{
+  color:#eef2f9; min-height:100dvh;
+  font-family:'Be Vietnam Pro', system-ui, -apple-system, Segoe UI, sans-serif;
+  background:
+    radial-gradient(60vw 40vh at 88% -8%, rgba(56,189,248,.16), transparent 60%),
+    radial-gradient(60vw 45vh at -8% 108%, rgba(129,140,248,.14), transparent 55%),
+    linear-gradient(170deg,#0f162c,#0a0f1e);
+  background-attachment:fixed;
+}
+h1,h2,h3{font-family:'Space Grotesk','Be Vietnam Pro',sans-serif; letter-spacing:-.4px}
+
+@layer components{
+  .wrap{ @apply mx-auto w-full max-w-content px-4 sm:px-6; }
+  .grad-text{ background:linear-gradient(90deg,var(--c1),var(--c2));
+    -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .grad-bg{ background:linear-gradient(90deg,var(--c1),var(--c2)); }
+  .card-surface{ @apply bg-panel/80 border border-edge rounded-2xl; }
+  .tap{ @apply active:scale-[.98] transition-transform; }
+}
+
+.thin-scroll::-webkit-scrollbar{width:8px}
+.thin-scroll::-webkit-scrollbar-thumb{background:rgba(148,163,184,.3); border-radius:8px}
+
+/* Clean prose styling for university lecture notes */
+.prose-gd h1 { @apply text-2xl font-extrabold text-ink mt-2 mb-4; }
+.prose-gd h2 { @apply text-xl font-bold text-ink mt-7 mb-3 pb-2 border-b border-edge; }
+.prose-gd h3 { @apply text-lg font-bold text-brand mt-5 mb-2; }
+.prose-gd p { @apply text-[15.5px] leading-7 text-dim mb-3.5; }
+.prose-gd ul, .prose-gd ol { @apply pl-5 mb-4 space-y-1.5 text-[15.5px] text-dim; }
+.prose-gd ul { @apply list-disc; }
+.prose-gd ol { @apply list-decimal; }
+.prose-gd strong { @apply text-ink font-semibold; }
+.prose-gd code { @apply rounded bg-bg0 px-1.5 py-0.5 text-[13.5px] text-brand font-mono; }
+.prose-gd pre { @apply my-4 overflow-x-auto rounded-xl border border-edge bg-bg0 p-4 text-[13.5px] leading-6 text-slate-200 font-mono; }
+.prose-gd pre code { @apply bg-transparent p-0 text-inherit; }
+.prose-gd blockquote { @apply my-4 border-l-4 border-brand bg-bg0/60 px-4 py-3 rounded-r-xl text-dim; }
+.prose-gd table { @apply my-4 w-full border-collapse text-sm; }
+.prose-gd th { @apply border border-edge bg-bg0/80 px-3 py-2 text-left font-bold text-ink; }
+.prose-gd td { @apply border border-edge px-3 py-2 text-dim align-top; }
+.prose-gd details { @apply my-3 rounded-xl border border-edge bg-bg0/60 p-3.5; }
+.prose-gd summary { @apply cursor-pointer font-semibold text-brand select-none; }
